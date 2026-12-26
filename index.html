@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0f15">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Sahte para testi</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0a0f15; --card: #111923; --card2: #16202c; --sunk: #1e2a37; --ink: #edf2f7; --soft: #94a7b9; --line: #1f2c39;
+  --acc: #5c9dfa; --acc-bg: #13243b; --ref: #8496a7; --up: #3dcc8e; --down: #fb7c74;
+  --c1: #4f8ff0; --c2: #27a58f; --c3: #cb9327; --c4: #7a8b9b;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 76px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 0 16px 40px; }
+.bar-top { position: sticky; top: 0; z-index: 5; background: rgba(10,15,21,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); margin: 0 -16px; padding: 0 16px; }
+.bar-top div { display: flex; align-items: center; gap: 24px; min-height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; letter-spacing: -.01em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.bar-top nav { display: flex; gap: 4px; flex: 1; overflow-x: auto; scrollbar-width: none; }
+.bar-top nav a { color: var(--soft); text-decoration: none; padding: 10px 11px; border-radius: 8px; font-size: .93rem; white-space: nowrap; }
+.bar-top nav a:hover { color: var(--ink); background: var(--card2); }
+.pill { font-size: .84rem; color: var(--soft); white-space: nowrap; } .pill b { color: var(--ink); font-weight: 600; }
+@media (max-width: 760px) { .bar-top .pill, .brand span { display: none; } .bar-top div { gap: 10px; } }
+header { padding-top: 40px; }
+.kpi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 26px; }
+.kpi > div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 15px 16px; }
+.kpi dt { font-size: .84rem; color: var(--soft); } .kpi dd { margin: 5px 0 0; font-weight: 700; font-size: 1.18rem; line-height: 1.25; letter-spacing: -.01em; } .kpi dd + dd { margin-top: 3px; font-weight: 500; font-size: .88rem; letter-spacing: 0; color: var(--soft); }
+.kpi dd.up { color: var(--up); } .kpi dd.down { color: var(--down); }
+footer { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--soft); font-size: .9rem; } footer p + p { margin-top: 6px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(1.75rem, 5.4vw, 2.6rem); line-height: 1.08; letter-spacing: -.025em; font-weight: 700; text-wrap: balance; }
+h2 { font-size: 1.35rem; line-height: 1.25; letter-spacing: -.01em; }
+h3 { font-size: 1rem; }
+.soft { color: var(--soft); }
+.num { font-variant-numeric: tabular-nums; }
+.small { font-size: .875rem; }
+header .lede { margin-top: 14px; max-width: 62ch; font-size: 1.08rem; }
+section { margin-top: 52px; }
+section > p.soft { margin-top: 6px; max-width: 66ch; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.up { color: var(--up); } .down { color: var(--down); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+
+.axis span:last-child { text-align: right; }
+.sol h2.ara { margin-top: 32px; } .sol h2 + p { margin-top: 4px; }
+/* Yarış: ortadaki çizgi başlangıç, sağ kazanç, sol kayıp */
+.race { margin-top: 16px; padding: 10px; }
+.axis { display: grid; grid-template-columns: 1fr auto 1fr; padding: 4px 12px 8px; font-size: .8rem; color: var(--soft); }
+.lane { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 10px; padding: 11px 12px 12px; cursor: pointer; }
+.lane:hover { background: var(--card2); }
+.lane[aria-pressed="true"] { background: var(--acc-bg); box-shadow: inset 0 0 0 1px var(--acc); }
+.lane .top { display: flex; align-items: baseline; gap: 8px; }
+.lane .rank { width: 1.3em; color: var(--soft); font-size: .9rem; }
+.lane .name { font-weight: 650; flex: 1; min-width: 0; }
+.lane .val { font-weight: 650; }
+.lane .pct { min-width: 4.6em; text-align: right; font-weight: 600; font-size: .95rem; }
+.track { display: block; position: relative; height: 6px; margin-top: 8px; background: var(--sunk); border-radius: 5px; }
+.track i { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: var(--ref); }
+.track i.up { background: var(--up); } .track i.down { background: var(--down); }
+.track::after { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--soft); }
+
+.grid { display: grid; gap: 16px; }
+@media (min-width: 900px) { .grid.two { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; } .kpi { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } .card { padding: 22px; } .race { padding: 12px; } }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.big { font-size: 2rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 14px 18px; margin-top: 18px; }
+.facts dt { font-size: .82rem; color: var(--soft); } .facts dd { margin: 0; font-weight: 600; font-size: 1.05rem; }
+.block { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.block > h3 + * { margin-top: 10px; }
+.split { display: flex; height: 16px; gap: 2px; } .split i { min-width: 3px; } .split i:first-child { border-radius: 5px 0 0 5px; } .split i:last-child { border-radius: 0 5px 5px 0; } .split i:only-child { border-radius: 5px; }
+.keys { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; font-size: .9rem; } .keys i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.steps { padding-left: 1.2em; margin: 0; } .steps li { margin-top: 6px; }
+.scroll { overflow-x: auto; margin: 0 -4px; padding: 0 4px; }
+.card.scroll { padding: 10px 18px 14px; } .card.scroll tbody tr:hover td { background: var(--card2); }
+@media (min-width: 900px) { .sol { position: sticky; top: 76px; } }
+table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+th { text-align: left; font-weight: 600; font-size: .82rem; color: var(--soft); padding: 6px 12px 6px 0; white-space: nowrap; }
+td { padding: 9px 12px 9px 0; border-top: 1px solid var(--line); vertical-align: top; }
+th.r, td.r { text-align: right; padding-right: 0; padding-left: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; padding: 1px 8px; border-radius: 6px; font-size: .82rem; font-weight: 650; background: var(--sunk); }
+.more { margin-top: 12px; background: var(--sunk); border: 0; border-radius: 9px; padding: 10px 16px; cursor: pointer; font-weight: 600; min-height: 44px; }
+.chart { position: relative; margin-top: 14px; } .chart svg { display: block; width: 100%; touch-action: pan-y; }
+.chart text { fill: var(--soft); font-size: 12px; }
+.tip { position: absolute; top: 0; pointer-events: none; background: var(--sunk); color: var(--ink); border: 1px solid #33465a; border-radius: 9px; padding: 8px 11px; font-size: .84rem; line-height: 1.5; white-space: nowrap; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .9rem; margin-top: 10px; } .legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; margin-right: 7px; vertical-align: 4px; }
+.score { display: grid; grid-template-columns: 5.2em minmax(60px, 1fr) 3em 6.4em; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); font-size: .93rem; }
+.score .bar { display: block; position: relative; height: 8px; background: var(--sunk); border-radius: 4px; } .score .bar i { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: var(--ref); } .score .bar i.up { background: var(--up); } .score .bar i.down { background: var(--down); } .score .bar::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--soft); }
+.score .st { text-align: right; font-size: .86rem; }
+details { border-top: 1px solid var(--line); } details:last-child { border-bottom: 1px solid var(--line); }
+summary::marker { color: var(--soft); } summary:hover { color: var(--acc); }
+summary { cursor: pointer; padding: 14px 0; font-weight: 600; min-height: 44px; } details p { padding: 0 0 16px; max-width: 68ch; }
+.lock { max-width: 34rem; margin: 18vh auto; } .lock p { margin-top: 12px; }
+</style>
+</head>
+<body>
+<main id="app"><p class="soft">Yükleniyor…</p></main>
+<script>
+(async function () {
+  const app = document.getElementById("app");
+  // Veri şifreli durur; anahtar linkin # işaretinden sonraki kısmındadır ve sunucuya gönderilmez.
+  async function load() {
+    if (window.VERI) return window.VERI;
+    const key = location.hash.slice(1);
+    if (!/^[A-Za-z0-9_-]{43}$/.test(key)) throw "link";
+    const b64 = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+    const res = await fetch("veri.enc?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw "veri";
+    const raw = new Uint8Array(await res.arrayBuffer());
+    try {
+      const k = await crypto.subtle.importKey("raw", b64(key), "AES-GCM", false, ["decrypt"]);
+      return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: raw.slice(0, 12) }, k, raw.slice(12))));
+    } catch (e) { throw "link"; }
+  }
+  let D;
+  try { D = await load(); } catch (e) {
+    app.innerHTML = e === "link"
+      ? '<div class="lock"><h1>Bu sayfa sadece tam linkle açılır</h1><p>Linkin sonundaki # işareti ve arkasındaki harfler eksik ya da yanlış. Sana gönderilen linki baştan sona kopyalayıp tekrar dene.</p></div>'
+      : '<div class="lock"><h1>Sonuçlar şu an alınamadı</h1><p>İnternet bağlantını kontrol edip sayfayı yenile.</p></div>';
+    return;
+  }
+
+  const { st, versions: V, stocks: S7 } = D, CASH = 1e6, days = st.days, n = days.length;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const tl = (x) => Math.round(x).toLocaleString("tr-TR");
+  const pct = (x, d = 1) => { const a = Math.abs(x * 100).toFixed(d).replace(".", ","); return (+Math.abs(x * 100).toFixed(d) === 0 ? "" : x > 0 ? "+" : "−") + "%" + a; };
+  const cls = (x) => (x > 0.00005 ? "up" : x < -0.00005 ? "down" : "");
+  const AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+  const gun = (d, y = true) => `${+d.slice(8)} ${AY[+d.slice(5, 7) - 1]}${y ? " " + d.slice(0, 4) : ""}`;
+
+  // Her yöntemin düz Türkçe anlatımı
+  const BILGI = {
+    altut: { oz: "Alır, hiç satmaz.", ad: ["İlk gün parayı 7 hisseye eşit böler.", "Sonra ne olursa olsun dokunmaz."], neden: "Karşılaştırma için burada. “Hiç uğraşmasaydım ne olurdu?” sorusunun cevabı." },
+    ilkbot: { oz: "Kötü sinyalde satar, parayı TL faizde bekletir.", ad: ["Her hissenin haftalık puanına bakar.", "Puan −10'un altına düşerse ya da BIST100 kötüleşirse o hisseyi satar.", "Para TL faizde bekler.", "Puan +10'u geçince ve BIST100 toparlanınca aynı hisseyi geri alır."], neden: "İlk tasarladığımız bot. Düşüşten kaçmayı dener ama enflasyon yüksekse beklerken değer kaybeder." },
+    dolarli: { oz: "Kötü sinyalde satar, dolara geçer.", ad: ["Puan −8'in altına düşerse ya da BIST100 kötüleşirse hisseyi satar.", "Parayla dolar alır.", "Puan +8'i geçince ve BIST100 toparlanınca doları bozup aynı hisseyi geri alır."], neden: "Borsa düşerken dolar çoğu zaman yükseldiği için beklerken de kazanmayı dener." },
+    bot: { oz: "Kötü sinyalde satar, yarı dolar yarı altına geçer.", ad: ["Puan −8'in altına düşerse ya da BIST100 kötüleşirse hisseyi satar.", "Paranın yarısıyla dolar, yarısıyla altın alır.", "Puan +8'i geçince ve BIST100 toparlanınca ikisini de bozup aynı hisseyi geri alır."], neden: "Dolarlı botun daha dengeli hali. Dolar ya da altından biri kötü giderse öbürü dengeler." },
+    karisim: { oz: "Yarısı hisse, dörtte biri dolar, dörtte biri altın.", ad: ["İlk gün parayı böler: %50 hisse, %25 dolar, %25 altın.", "Bir yıl hiç dokunmaz.", "Yılda bir kez oranları eski haline getirir: çok yükselenden biraz satar, geride kalandan alır."], neden: "Botların asıl rakibi. Hiç tahmin yapmaz. Botlar bunu geçemiyorsa al-sat kararları işe yaramıyor demektir." },
+    aday: { oz: "Sabit karışım gibi, ama oran kayınca hemen dengeler.", ad: ["Parayı aynı şekilde böler: %50 hisse, %25 dolar, %25 altın.", "Hisse payı %40'ın altına ya da %60'ın üstüne çıkarsa beklemeden dengeler.", "Dengelerken 7 hisseyi de kendi içinde eşitler."], neden: "Geçmiş testlerde sabit karışımdan iyi göründü. Gerçekte de öyle mi, burada göreceğiz." },
+    secen: { oz: "Hisselerini BIST30'dan kendisi seçer.", ad: ["BIST30'daki 30 hissenin hepsine bakar.", "Haftalık puanı en yüksek 7'sini alır.", "Elindeki bir hissenin puanı −8'in altına düşerse onu satar, yerine o an en iyi görüneni alır.", "BIST100 kötüyse hepsini satıp yarı dolar, yarı altında bekler."], neden: "Senin fikrin. Geçmiş testlerde en çok kazandıran oldu ama düşüşleri de daha sertti." },
+  };
+  const sebep = (w) => /^puan/.test(w) ? `Haftalık puanı ${esc(w.slice(5).replace("-", "−"))}` : w === "BIST100 kötü" ? "BIST100'ün genel yönü kötü" : esc(w);
+
+  // Hesaplar
+  const px = st.px || { usd: 0, gold: 0 };
+  function hesap(v) {
+    const A = st.acc[v.id], L = v.tip === "pick" ? A.sl : A.st, s = days.map((d) => d[v.id]), val = n ? s[n - 1] : CASH;
+    const top = (k) => (v.tip === "mix" ? A[k] : L.reduce((a, x) => a + (x[k] || 0), 0));
+    const h = L.map((x, k) => ({ s: x.s || S7[k], v: x.v })).filter((x) => x.v > 0).sort((a, b) => b.v - a.v);
+    let pk = CASH, dd = 0; s.forEach((x) => { pk = Math.max(pk, x); dd = Math.min(dd, x / pk - 1); });
+    const g = s.map((x, i) => x / (i ? s[i - 1] : CASH) - 1), T = st.trades.filter((t) => t.v === v.id);
+    const bek = v.tip === "mix" ? (A.pending && A.pending !== "İlk alım" ? [["Tüm hesap", "DENGELE", A.pending]] : [])
+      : v.tip === "pick" ? A.sl.flatMap((x) => [x.sell && [x.s, "SAT", x.sell], x.buy && [x.buy.s, "AL", x.buy.why]]).filter(Boolean)
+      : A.st.map((p, k) => p.pending && [S7[k], p.pending.side, p.pending.why]).filter(Boolean);
+    return { v, s, val, k: val / CASH - 1, son: n ? g[n - 1] : 0, dd, h, H: h.reduce((a, x) => a + x.v, 0), usd: top("usd") * px.usd, gold: top("gold") * px.gold, cash: top("cash"), T, islem: T.filter((t) => t.why !== "İlk alım").length, iyi: n ? Math.max(...g) : 0, kotu: n ? Math.min(...g) : 0, bek };
+  }
+  const R = V.map(hesap).sort((a, b) => b.val - a.val), by = Object.fromEntries(R.map((r) => [r.v.id, r]));
+  let sec = "bot", hepsi = false;
+  const rak = by.karisim, lider = R[0], esit = R.filter((r) => r.val === lider.val), botlar = R.filter((r) => ["ilkbot", "dolarli", "bot", "secen"].includes(r.v.id));
+  const gecen = botlar.filter((r) => r.val > rak.val);
+
+  const maxK = Math.max(0.01, ...R.map((r) => Math.abs(r.k))) * 1.08;
+  const lane = (r, i) => {
+    const w = (Math.abs(r.k) / maxK) * 50;
+    return `<button class="lane" data-id="${r.v.id}" aria-pressed="${r.v.id === sec}"><span class="top"><span class="rank num">${i + 1}</span><span class="name">${esc(r.v.ad)}</span><span class="val num">${tl(r.val)}</span><span class="pct num ${cls(r.k)}">${pct(r.k)}</span></span><span class="track" aria-hidden="true"><i class="${r.k >= 0 ? "up" : "down"}" style="width:${w}%;${r.k >= 0 ? "left:50%" : "right:50%"}"></i></span></button>`;
+  };
+
+  function detay() {
+    const r = by[sec], B = BILGI[sec], pay = [["Hisse", r.H, "--c1"], ["Dolar", r.usd, "--c2"], ["Altın", r.gold, "--c3"], ["TL", r.cash, "--c4"]].filter((x) => x[1] > 1), fark = r.val - rak.val;
+    const alis = (s) => r.T.filter((t) => t.s === s && t.side === "AL").pop();
+    const T = [...r.T].reverse(), G = hepsi ? T : T.slice(0, 10);
+    return `<div class="head"><h2>${esc(r.v.ad)}</h2><span class="soft">${B.oz}</span></div>
+      <p class="big num" style="margin-top:12px">${tl(r.val)} TL</p>
+      <p class="num ${cls(r.k)}">${pct(r.k, 2)} <span class="soft">(${r.val >= CASH ? "+" : "−"}${tl(Math.abs(r.val - CASH))} TL)</span></p>
+      <dl class="facts num">
+        <div><dt>Son gün</dt><dd class="${cls(r.son)}">${pct(r.son, 2)}</dd></div>
+        <div><dt>En kötü düşüş</dt><dd>${pct(r.dd)}</dd></div>
+        <div><dt>Al-sat sayısı</dt><dd>${r.islem}</dd></div>
+        ${sec === "karisim" ? "" : `<div><dt>Sabit karışıma göre</dt><dd class="${cls(fark)}">${fark > 0 ? "+" : fark < 0 ? "−" : ""}${tl(Math.abs(fark))} TL</dd></div>`}
+        ${n > 1 ? `<div><dt>En iyi günü</dt><dd>${pct(r.iyi)}</dd></div><div><dt>En kötü günü</dt><dd>${pct(r.kotu)}</dd></div>` : ""}
+      </dl>
+      <div class="block"><h3>Nasıl çalışıyor?</h3><ol class="steps">${B.ad.map((x) => `<li>${x}</li>`).join("")}</ol><p class="soft" style="margin-top:12px">${B.neden}</p></div>
+      <div class="block"><h3>Para şu an nerede?</h3>
+        <div class="split" role="img" aria-label="${pay.map((p) => p[0] + " yüzde " + Math.round((p[1] / r.val) * 100)).join(", ")}">${pay.map((p) => `<i style="flex:${p[1]};background:var(${p[2]})"></i>`).join("")}</div>
+        <div class="keys num">${pay.map((p) => `<span><i style="background:var(${p[2]})"></i>${p[0]} %${Math.round((p[1] / r.val) * 100)} · ${tl(p[1])} TL</span>`).join("")}</div>
+        ${r.h.length ? `<div class="scroll" style="margin-top:14px"><table><thead><tr><th>Hisse</th><th class="r">Değeri (TL)</th><th class="r">Pay</th><th class="r">${r.v.tip === "mix" ? "Son gün" : "Alıştan beri"}</th></tr></thead><tbody>${r.h.map((x) => { const a = r.v.tip === "mix" ? (st.hisse && st.hisse[x.s] ? st.hisse[x.s].gun : null) : alis(x.s) ? x.v / alis(x.s).tl - 1 : null; return `<tr><td><b>${esc(x.s)}</b>${r.v.tip !== "mix" && alis(x.s) ? `<br><span class="soft small">${gun(alis(x.s).date)}</span>` : ""}</td><td class="r">${tl(x.v)}</td><td class="r">%${Math.round((x.v / r.val) * 100)}</td><td class="r ${a == null ? "" : cls(a)}">${a == null ? "" : pct(a)}</td></tr>`; }).join("")}</tbody></table></div>` : `<p class="soft" style="margin-top:12px">Şu an elinde hisse yok, iyi sinyal bekliyor.</p>`}</div>
+      <div class="block"><h3>Sıradaki işlem günü ne yapacak?</h3>${r.bek.length ? `<div class="scroll"><table><tbody>${r.bek.map(([s, y, w]) => `<tr><td><b>${esc(s)}</b></td><td><span class="tag">${y === "AL" ? "Alacak" : y === "SAT" ? "Satacak" : "Dengeleyecek"}</span></td><td class="soft">${sebep(w)}</td></tr>`).join("")}</tbody></table></div><p class="soft small" style="margin-top:8px">İşlem, sıradaki işlem gününün açılış fiyatından yazılır.</p>` : `<p class="soft">Bir şey yapmayacak, elindekileri tutuyor.</p>`}</div>
+      <div class="block"><h3>Yaptığı işlemler</h3>${T.length ? `<div class="scroll"><table><thead><tr><th>Tarih</th><th>İşlem</th><th class="r">Tutar (TL)</th></tr></thead><tbody>${G.map((t) => `<tr><td>${gun(t.date)}</td><td><b>${t.s === "Hepsi" ? "Tüm hesap" : esc(t.s)}</b> <span class="tag">${t.side === "AL" ? "Aldı" : t.side === "SAT" ? "Sattı" : t.why === "İlk alım" ? "Aldı" : "Dengeledi"}</span><br><span class="soft small">${sebep(t.why)}</span></td><td class="r">${tl(t.tl)}</td></tr>`).join("")}</tbody></table></div>${T.length > 10 ? `<button class="more" data-hepsi>${hepsi ? "Sadece son 10'u göster" : `Bütün işlemleri göster (${T.length})`}</button>` : ""}` : `<p class="soft">Henüz işlem yok.</p>`}</div>`;
+  }
+
+  // Zaman grafiği: seçilen yöntem, sabit karışım ve al-tut
+  function grafik() {
+    const box = document.getElementById("chart"), leg = document.getElementById("legend");
+    const L = [["altut", "Al-tut", "var(--ref)", "3 4"], ["karisim", "Sabit karışım", "var(--ink)", ""], [sec, by[sec].v.ad, "var(--acc)", ""]].filter((x, i, a) => a.findLastIndex((y) => y[0] === x[0]) === i);
+    leg.innerHTML = [...L].reverse().map((x) => `<span><i style="background:${x[3] ? `repeating-linear-gradient(90deg,${x[2]} 0 4px,transparent 4px 7px)` : x[2]}"></i>${esc(x[1])}</span>`).join("");
+    if (n < 2) { box.innerHTML = `<p class="soft" style="padding:22px 0">Grafik en az iki işlem günü ister. ${n ? "İkinci günden" : "Yarış başladıktan"} sonra burada çizilecek.</p>`; return; }
+    const W = Math.max(300, box.clientWidth), H = W < 520 ? 230 : 300, l = 58, r = 12, t = 10, b = 26, all = L.flatMap((x) => by[x[0]].s).concat(CASH), lo0 = Math.min(...all), hi0 = Math.max(...all), p = (hi0 - lo0) * 0.06 || 1000, lo = lo0 - p, hi = hi0 + p;
+    const X = (i) => l + ((W - l - r) * i) / (n - 1), Y = (v) => t + ((H - t - b) * (hi - v)) / (hi - lo);
+    const raw = (hi - lo) / 4, m = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 2.5, 5, 10].map((q) => q * m).find((q) => q >= raw), ticks = []; for (let q = Math.ceil(lo / step) * step; q <= hi; q += step) ticks.push(q);
+    const xt = [...new Set((W < 520 ? [0, 0.5, 1] : [0, 0.25, 0.5, 0.75, 1]).map((q) => Math.round(q * (n - 1))))];
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${L.map((x) => x[1] + " " + tl(by[x[0]].val) + " TL").join(", ")}">${ticks.map((q) => `<line x1="${l}" x2="${W - r}" y1="${Y(q)}" y2="${Y(q)}" stroke="var(--line)"/><text x="${l - 8}" y="${Y(q) + 4}" text-anchor="end">${(q / 1000).toLocaleString("tr-TR", { maximumFractionDigits: 1 })} bin</text>`).join("")}${xt.map((i, k) => `<text x="${X(i)}" y="${H - 6}" text-anchor="${k === 0 ? "start" : k === xt.length - 1 ? "end" : "middle"}">${gun(days[i].date, false)}</text>`).join("")}<line x1="${l}" x2="${W - r}" y1="${Y(CASH)}" y2="${Y(CASH)}" stroke="var(--soft)"/>${L.map((x) => `<polyline fill="none" stroke="${x[2]}" stroke-width="2" stroke-linejoin="round" ${x[3] ? `stroke-dasharray="${x[3]}"` : ""} points="${by[x[0]].s.map((v, i) => X(i).toFixed(1) + "," + Y(v).toFixed(1)).join(" ")}"/>`).join("")}<line id="cur" y1="${t}" y2="${H - b}" stroke="var(--soft)" visibility="hidden"/></svg><div class="tip" hidden></div>`;
+    const svg = box.querySelector("svg"), tip = box.querySelector(".tip"), cur = box.querySelector("#cur");
+    const move = (e) => {
+      const R0 = svg.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round((((e.clientX - R0.left) * W) / R0.width - l) / ((W - l - r) / (n - 1)))));
+      cur.setAttribute("x1", X(i)); cur.setAttribute("x2", X(i)); cur.setAttribute("visibility", "visible");
+      tip.hidden = false; tip.innerHTML = `<b>${gun(days[i].date)}</b><br>` + [...L].reverse().map((x) => `${esc(x[1])}: <span class="num">${tl(by[x[0]].s[i])}</span>`).join("<br>");
+      tip.style.left = Math.max(0, Math.min(box.clientWidth - tip.offsetWidth, (X(i) * R0.width) / W + (X(i) > W / 2 ? -tip.offsetWidth - 12 : 12))) + "px";
+    };
+    svg.addEventListener("pointermove", move); svg.addEventListener("pointerdown", move);
+    svg.addEventListener("pointerleave", () => { tip.hidden = true; cur.setAttribute("visibility", "hidden"); });
+  }
+
+  const puanlar = Object.entries(st.hisse || {}).filter(([, x]) => x.puan != null).sort((a, b) => b[1].puan - a[1].puan);
+  const durum = (p) => (p >= 8 ? ["İyi", "up"] : p <= -8 ? ["Kötü", "down"] : ["Kararsız", ""]);
+  const bar = (p) => `<span class="bar" aria-hidden="true"><i class="${p >= 8 ? "up" : p <= -8 ? "down" : ""}" style="width:${Math.abs(p) / 2}%;${p >= 0 ? "left:50%" : "right:50%"}"></i></span>`;
+  const satir = ([s, x]) => { const d = durum(x.puan); return `<div class="score"><b>${esc(s)}</b>${bar(x.puan)}<span class="num">${String(Math.round(x.puan)).replace("-", "−")}</span><span class="st"><span class="${d[1]}">${d[0]}</span> <span class="soft num">${pct(x.gun)}</span></span></div>`; };
+  const bistK = st.bist == null ? "" : st.bist <= -20 ? "Kötü. Botlar bu durumda elindeki hisseleri satar ve yeni hisse almaz." : st.bist < 0 ? "Zayıf. Botlar elindekini bu yüzden satmaz ama yeni hisse de almaz." : "İyi. Botlar puanı yeterli olan hisseleri alabilir.";
+
+  const enBot = [...botlar].sort((a, b) => b.val - a.val)[0], enEs = botlar.filter((r) => r.val === enBot.val), piyasa = st.bist == null ? null : st.bist <= -20 ? ["Kötü", "down", "Botlar hisse almıyor"] : st.bist < 0 ? ["Zayıf", "", "Botlar yeni hisse almıyor"] : ["İyi", "up", "Botlar hisse alabilir"];
+  app.innerHTML = `
+  <div class="bar-top"><div><a class="brand" href="#ust" aria-label="Sayfanın başı"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--acc)"/><path d="M6 17.5l4.6-5 3.6 3 5.8-7" fill="none" stroke="#08121f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bot Yarışı</span></a><nav aria-label="Bölümler"><a href="#yaris">Yarış</a><a href="#tablo">Tablo</a><a href="#hisseler">Hisseler</a><a href="#sorular">Sorular</a><a href="#gecmis">Geçmiş</a></nav><span class="pill">Son kapanış <b>${n ? gun(st.last) : "yok"}</b></span></div></div>
+  <header id="ust">
+    <h1>Yedi yöntem, aynı para. Hangisi kazanacak?</h1>
+    <p class="lede soft">Her biri 1.000.000 sahte TL ile başladı${st.start ? ` (${gun(st.start)})` : ""}. ${n ? (gecen.length ? `Dört bottan ${gecen.length === 4 ? "hepsi" : gecen.length + " tanesi"} asıl rakibi olan sabit karışımı geçiyor.` : "Dört bottan hiçbiri asıl rakibi olan sabit karışımı henüz geçemiyor.") : "Yarış henüz başlamadı."}</p>
+    <dl class="kpi num">
+      <div><dt>${esit.length > 1 ? "Birlikte önde" : "Önde"}</dt><dd>${esit.length > 2 ? esit.length + " yöntem" : esit.map((r) => esc(r.v.ad)).join(" ve ")}</dd><dd>${tl(lider.val)} TL</dd></div>
+      <div><dt>${enEs.length > 1 ? "En iyi botlar" : "En iyi bot"}</dt><dd>${enEs.length > 2 ? enEs.length + " bot berabere" : enEs.map((r) => esc(r.v.ad)).join(" ve ")}</dd><dd>${tl(enBot.val)} TL</dd></div>
+      <div><dt>Süre</dt><dd>${n} işlem günü</dd><dd>Karar için en az 6 ay</dd></div>
+      <div><dt>BIST100'ün yönü</dt>${piyasa ? `<dd class="${piyasa[1]}">${piyasa[0]}</dd><dd>${piyasa[2]}</dd>` : "<dd>Bilinmiyor</dd>"}</div>
+    </dl>
+  </header>
+
+  <section class="grid two" id="yaris" aria-label="Yarış ve ayrıntı">
+    <div class="sol"><h2>Yarış</h2><p class="soft small">Ayrıntısını görmek için birine dokun.</p>
+      <div class="card race"><div class="axis"><span>Kayıp</span><span>Başlangıç: 1 milyon</span><span>Kazanç</span></div><div id="lanes">${R.map(lane).join("")}</div></div>
+      <h2 class="ara">Gün gün nasıl gitti?</h2><p class="soft small">Mavi, seçtiğin yöntem. “Sabit karışım” çizgisinin üstündeyse onu geçiyor demektir.</p>
+      <div class="card" style="margin-top:14px"><div class="legend" id="legend" style="margin-top:0"></div><div class="chart" id="chart"></div></div></div>
+    <div class="card" id="detay" tabindex="-1" aria-live="polite"></div>
+  </section>
+
+  <section id="tablo"><h2>Hepsi yan yana</h2><div class="card scroll" style="margin:14px 0 0"><table><thead><tr><th>Yöntem</th><th class="r">Değer (TL)</th><th class="r">Kazanç</th><th class="r">Son gün</th><th class="r">En kötü düşüş</th><th class="r">Hisse payı</th><th class="r">İşlem</th></tr></thead><tbody>${R.map((r) => `<tr><td><b>${esc(r.v.ad)}</b></td><td class="r">${tl(r.val)}</td><td class="r ${cls(r.k)}">${pct(r.k)}</td><td class="r ${cls(r.son)}">${pct(r.son)}</td><td class="r">${pct(r.dd)}</td><td class="r">%${Math.round((r.H / r.val) * 100)}</td><td class="r">${r.islem}</td></tr>`).join("")}</tbody></table></div></section>
+
+  ${puanlar.length ? `<section id="hisseler"><h2>Botlar hisseleri nasıl görüyor?</h2><p class="soft">Haftalık puan −100 ile +100 arasındadır. Hissenin son haftalardaki yönünü ölçer: +8 ve üstü iyi, −8 ve altı kötü. Sağdaki yüzde son günkü değişim.</p>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card"><h3>Genel piyasa: BIST100</h3>${st.bist == null ? "" : `<p class="big num" style="margin-top:8px">${String(Math.round(st.bist)).replace("-", "−")}</p><div style="margin:12px 0 14px" class="score-one"><div class="score" style="grid-template-columns:1fr;border:0;padding:0">${bar(st.bist)}</div></div><p>${bistK}</p>`}
+        <div class="block"><h3>Bizim 7 hisse</h3><div>${puanlar.filter(([s]) => S7.includes(s)).map(satir).join("")}</div></div></div>
+      <div class="card"><h3>BIST30'un tamamı</h3><p class="soft small">Seçen bot bu listenin en üstündekilere bakıyor.</p><div style="margin-top:10px">${puanlar.map(satir).join("")}</div></div>
+    </div></section>` : ""}
+
+  <section id="sorular"><h2>Merak edilenler</h2><div style="margin-top:14px">
+    <details><summary>Rakamlar ne zaman değişir?</summary><p>Borsa 18:10'da kapanır. Program akşam çalışır ama GitHub onu saatlerce geciktirebilir. Fiyatlar o sırada eksikse ertesi sabah tekrar bakar. En iyisi ertesi gün öğlene doğru kontrol etmek. Hafta sonu ve tatillerde rakamlar değişmez.</p></details>
+    <details><summary>Bir bot sat dediğinde ne zaman satıyor?</summary><p>Karar akşam, kapanış fiyatıyla verilir. İşlem ertesi işlem gününün açılış fiyatından yazılır. Yani cuma akşamı verilen karar pazartesi sabahı uygulanır. Hisse tavan ya da taban kilitliyse işlem bir sonraki güne kalır.</p></details>
+    <details><summary>“En kötü düşüş” ne demek?</summary><p>O güne kadarki en yüksek değerinden ne kadar aşağı indiği. Bir yöntem 1.200.000'e çıkıp 900.000'e inerse en kötü düşüşü %25'tir, sonradan toparlasa bile.</p></details>
+    <details><summary>Masraflar ve temettü hesaba katılıyor mu?</summary><p>Evet. Her hisse işleminde %0,26, dolarda %0,25, altında %0,75 masraf düşülür. Temettü ve bedelsizler fiyatlara dahildir. Temettü vergisi düşülmez, bedelli sermaye artırımı yaklaşık hesaplanır.</p></details>
+    <details><summary>Neden sabit karışım asıl rakip?</summary><p>Çünkü hiç tahmin yapmadan, yılda tek bir dengelemeyle çalışıyor. Botlar bu kadar basit bir yöntemi geçemiyorsa yaptıkları al-sat, komisyon ödemekten başka işe yaramıyor demektir.</p></details>
+    <details><summary>Kim önde diye ne zaman karar vermeliyim?</summary><p>En az 6-12 ay bekle. İlk aylardaki farkın çoğu şanstır. Bir yıllık sonuç bile kesin kanıt değildir, sadece fikir verir.</p></details>
+    <details><summary>Gerçek para var mı?</summary><p>Hayır. Borsaya emir gitmiyor, banka hesabıyla bağlantı yok. Program sadece “alsaydık ne olurdu” hesabını tutuyor.</p></details>
+  </div></section>
+
+  <section id="gecmis"><h2>Geçmiş testlerde ne olmuştu?</h2><p class="soft">1 milyon TL, 2012'den Aralık 2026'ya kadar, rastgele seçilmiş hisselerle 300 deneme. “Tipik”, denemelerin ortasındaki sonuç.</p>
+    <div class="card scroll" style="margin:14px 0 0"><table><thead><tr><th>Yöntem</th><th class="r">Tipik sonuç (TL)</th><th class="r">En kötü düşüş</th></tr></thead><tbody><tr><td><b>Seçen bot</b></td><td class="r">78,1 milyon</td><td class="r">−%39</td></tr><tr><td><b>Sabit karışım</b></td><td class="r">63,2 milyon</td><td class="r">−%25</td></tr><tr><td><b>Şu anki bot</b></td><td class="r">63,0 milyon</td><td class="r">−%31</td></tr><tr><td><b>Al-tut</b></td><td class="r">51,1 milyon</td><td class="r">−%43</td></tr></tbody></table></div>
+    <p class="soft small" style="margin-top:10px">Rakamlar enflasyondan arındırılmadı. Testte batmış şirket yok, bu yüzden gerçek sonuç daha düşük olabilir.</p></section>
+
+  <footer><p>Bu bir deneme, gerçek para yok. Buradaki hiçbir şey yatırım tavsiyesi değildir.</p><p>Fiyatlar Yahoo Finance'ten gelir ve hatalı olabilir.${st.kontrol ? ` Son kontrol: ${esc(st.kontrol)}.` : ""}</p></footer>`;
+
+  const det = document.getElementById("detay");
+  const ciz = () => { det.innerHTML = detay(); document.querySelectorAll(".lane").forEach((b) => b.setAttribute("aria-pressed", b.dataset.id === sec)); grafik(); };
+  document.getElementById("lanes").addEventListener("click", (e) => {
+    const b = e.target.closest(".lane"); if (!b) return; sec = b.dataset.id; hepsi = false; ciz();
+    if (window.innerWidth < 900) det.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  });
+  det.addEventListener("click", (e) => { if (e.target.closest("[data-hepsi]")) { hepsi = !hepsi; ciz(); } });
+  app.querySelectorAll('.bar-top a').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); const h = document.getElementById(a.getAttribute("href").slice(1)); if (h) h.scrollIntoView(); }));
+  let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(grafik, 120); });
+  ciz();
+})();
+</script>
+</body>
+</html>
